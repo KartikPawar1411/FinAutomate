@@ -1,0 +1,28 @@
+name: tests
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: VBA source lint (vba_modules/ vs the code inside FinAutomate.xlsm)
+        run: python scripts/check_vba_source.py
+      - name: Annual ratios (340 saved Excel results vs an independent calculation)
+        run: python scripts/test_workbook.py
+      - name: Dated financial engine and SQLite ledger (30 checks)
+        run: |
+          python scripts/test_valuation.py
+          git diff --exit-code docs/valuation_tests.json
+      - name: Synthetic valuation fixture is reproducible
+        run: |
+          python scripts/valuation_fixture.py
+          git diff --exit-code valuation/filings valuation/market.csv valuation/fx.csv
+      - name: Staged Excel tables rebuild from the source filings
+        run: python scripts/check_staged_tables.py
