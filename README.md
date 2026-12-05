@@ -49,7 +49,7 @@
 
 ![Football field: implied price per diluted share](docs/img/football-field.png)
 
-**3. The DCF is a separate check, and it lands well below the comps.** Five forecast years at 6.0% revenue growth and a 22.0% EBITDA margin, end-year discounting, a CAPM WACC of 8.57% and a 2.5% perpetual growth terminal value give $23.01 per share. The sensitivity grid runs from $14.10 to $49.19 across WACC ±2 points and growth 1.5–3.5%. The workbook shows the difference rather than blending it away: the operating assumptions, terminal value and peer set are all on the sheet for review.
+**3. The DCF is a separate check, and it lands well below the comps.** Five forecast years at 6.0% revenue growth and a 22.0% EBITDA margin, end-year discounting, a CAPM WACC of 8.57% and a 2.5% perpetual growth terminal value give $23.01 per share. The sensitivity grid runs from $14.10 to $49.19 across WACC ±2 points and growth 1.5–3.5%. The workbook keeps the difference visible: the operating assumptions, terminal value and peer set are all on the sheet for review.
 
 ![Five-year DCF with WACC and growth sensitivity](docs/img/dcf.png)
 

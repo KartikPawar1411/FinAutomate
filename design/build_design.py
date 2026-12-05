@@ -88,7 +88,7 @@ slides = [
      "points": ["Each peer quartile multiple is applied to ACME's LTM metric and bridged from EV to equity per diluted share.",
                 "Minority and preferred claims sit in the bridge; peer statistics exclude the target."]},
     {"type": "bars", "id": "methods", "eyebrow": "Median implied price by method", "title": f"The DCF, at {usd(dcf_ps)}, lands well below the comps",
-     "rows": price_bars, "note": "The workbook shows the gap rather than blending it away: operating assumptions, terminal value and peer set are on the sheet for review."},
+     "rows": price_bars, "note": "The workbook keeps the gap visible: operating assumptions, terminal value and peer set are on the sheet for review."},
     {"type": "table", "id": "peers", "eyebrow": "Trading comparables, LTM to 31 Dec 2023", "title": f"Three synthetic peers, median {mx(stats['EV / EBITDA'][3])} EV/EBITDA",
      "header": ["Peer", "EV / revenue", "EV / EBITDA", "EV / EBIT", "P / E"], "widths": [28, 18, 18, 18, 18], "hl": len(peers), "rows": peer_rows,
      "points": ["Peers are selected on Peer_Group with a documented reason; a reviewer must record a review before an approval.",
