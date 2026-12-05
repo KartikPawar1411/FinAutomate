@@ -31,7 +31,7 @@ Public Sub TrendChart(ByVal w As Worksheet, ByVal anchor As Range, ByVal tableRo
             w.Columns(hx).Hidden = True
             series.Values = w.Cells(tableRow + 1, hx).Resize(n)
             .PlotVisibleOnly = False
-            series.Format.Line.ForeColor.RGB = IIf(i = 1, RGB(31, 75, 105), RGB(15, 142, 129))
+            series.Format.Line.ForeColor.RGB = IIf(i = 1, RGB(10, 37, 64), RGB(31, 90, 166))
             series.MarkerStyle = xlMarkerStyleCircle: series.MarkerSize = 5
         Next
         .HasTitle = True: .ChartTitle.Text = label: .ChartTitle.Font.Size = 12
@@ -69,7 +69,7 @@ Public Sub RefreshDashboard()
     ThisWorkbook.Names.Add Name:="CompanyIDs", RefersTo:="=Company_Comparison!$A$5:$A$" & p
     latest = ids(id): w.Range("A4") = "Company selector": w.Range("B4") = id
     With w.Range("B4")
-        .Interior.Color = RGB(220, 239, 239): .Font.Color = vbBlue
+        .Interior.Color = RGB(228, 236, 246): .Font.Color = vbBlue
         .Validation.Delete: .Validation.Add xlValidateList, xlValidAlertStop, xlBetween, "=CompanyIDs"
     End With
     w.Range("C4:D4").Merge: w.Range("C4").Value2 = Literal(fs.Cells(latest, 2).Value2)
@@ -77,7 +77,7 @@ Public Sub RefreshDashboard()
     w.Range("G4:H4").Merge: w.Range("G4") = S("Settings").Range("B5").Value2 & " rejected in batch"
     w.Range("A3:H3").Merge
     w.Range("A3").Formula = "=IF(Settings!B4=""Current"","""",""Pending full workflow: views may reflect an earlier import."")"
-    w.Range("A3").Font.Color = RGB(146, 76, 24)
+    w.Range("A3").Font.Color = RGB(180, 35, 24)
     Headers w, 6, Split("Revenue (m)|EBITDA (m)|Net margin|Revenue YoY|Debt / EBITDA|Interest cover|EV / EBITDA|P/E", "|")
     LinkCell w.Cells(7, 1), fs.Cells(latest, 7): LinkCell w.Cells(7, 2), fs.Cells(latest, 13)
     cols = Array(7, 15, 13, 14, 19, 20)

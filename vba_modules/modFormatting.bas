@@ -3,16 +3,16 @@ Option Explicit
 
 Public Sub Band(ByVal area As Range)
     With area
-        .Interior.Color = RGB(26, 58, 74): .Font.Color = vbWhite: .Font.Bold = True
+        .Interior.Color = RGB(10, 37, 64): .Font.Color = vbWhite: .Font.Bold = True
         .RowHeight = 24: .VerticalAlignment = xlCenter
     End With
 End Sub
 
 Public Sub Title(ByVal w As Worksheet, ByVal label As String, ByVal subtitle As String)
     w.Range("A1:H1").Merge: w.Range("A1").Value2 = Literal(label)
-    With w.Range("A1:H1"): .Font.Size = 22: .Font.Bold = True: .Font.Color = RGB(25, 54, 70): .RowHeight = 39: End With
+    With w.Range("A1:H1"): .Font.Size = 22: .Font.Bold = True: .Font.Color = RGB(10, 37, 64): .RowHeight = 39: End With
     w.Range("A2:H2").Merge: w.Range("A2").Value2 = subtitle
-    With w.Range("A2:H2"): .Font.Color = RGB(22, 98, 96): .RowHeight = 23: End With
+    With w.Range("A2:H2"): .Font.Color = RGB(31, 90, 166): .RowHeight = 23: End With
 End Sub
 
 Public Sub ClearView(ByVal w As Worksheet)

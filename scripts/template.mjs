@@ -7,7 +7,7 @@ const columns=(await fs.readFile('sample_data/company_acme.csv','utf8')).split(/
 const sheets=['Home','Dashboard','Report','Company_Comparison','Financial_Ratios','Financial_Statements','Clean_Data','Raw_Data','Audit_Log','Settings','Instructions'];
 const notes=['FinAutomate','Company review','Financial report','Peer review','Financial ratios','Accepted statements','Cleaning ledger','Source ledger','Automation log','Run settings','Operator guide'];
 sheets.forEach((name,i)=>{const s=wb.worksheets.add(name);const headers=['Raw_Data','Clean_Data','Financial_Statements'].includes(name)?columns:[notes[i]];
-s.getRangeByIndexes(0,0,1,headers.length).values=[headers];const h=s.getRangeByIndexes(0,0,1,headers.length);h.format.fill='#17384B';h.format.font.color='#FFFFFF';h.format.font.bold=true;h.format.columnWidth=18;
+s.getRangeByIndexes(0,0,1,headers.length).values=[headers];const h=s.getRangeByIndexes(0,0,1,headers.length);h.format.fill='#0A2540';h.format.font.color='#FFFFFF';h.format.font.bold=true;h.format.columnWidth=18;
 if(name==='Home'||name==='Instructions'){s.getRange('A3').values=[['Open the assembled .xlsm to use the application.']];s.getRange('A4').values=[['Manual assembly: see docs/DEVELOPER_GUIDE.md.']];s.getRange('A1:A4').format.columnWidth=64;}
 });
 wb.recalculate();

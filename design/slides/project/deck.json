@@ -1,0 +1,52 @@
+{
+ "v": 5,
+ "createdOnFiles": {
+  "v": 1,
+  "at": "2026-12-05T12:27:08Z"
+ },
+ "lists": "css",
+ "format": {
+  "v": 1,
+  "shared": [
+   "project/deck.css"
+  ]
+ },
+ "title": "FinAutomate - Filings to valuation in Excel",
+ "order": [
+  "cover",
+  "summary",
+  "valuation",
+  "methods",
+  "peers",
+  "dcf",
+  "sensitivity",
+  "quality",
+  "method"
+ ],
+ "cover": "cover",
+ "sections": {
+  "s1": {
+   "description": "Platform",
+   "start": "cover"
+  },
+  "s2": {
+   "description": "Valuation",
+   "start": "valuation"
+  },
+  "s3": {
+   "description": "DCF",
+   "start": "dcf"
+  },
+  "s4": {
+   "description": "Controls",
+   "start": "quality"
+  }
+ },
+ "faces": {
+  "plex": {
+   "family": "IBM Plex Sans",
+   "href": "https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&display=swap"
+  }
+ },
+ "designSystems": []
+}

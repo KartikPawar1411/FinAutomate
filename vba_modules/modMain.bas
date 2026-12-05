@@ -8,7 +8,7 @@ Public Sub InitializeApplication()
     Title w, "FinAutomate", "INVESTMENT BANKING  /  Financial automation and reporting"
     w.Range("A4") = "Report type": w.Range("B4") = "Company"
     w.Range("B4").Validation.Delete: w.Range("B4").Validation.Add xlValidateList, xlValidAlertStop, xlBetween, "Company,Comparison"
-    w.Range("B4").Interior.Color = RGB(219, 238, 241): w.Range("B4").Font.Color = vbBlue
+    w.Range("B4").Interior.Color = RGB(228, 236, 246): w.Range("B4").Font.Color = vbBlue
     w.Range("C4:H4").Merge: w.Range("C4") = "  Choose an issuer on Dashboard, or switch to Comparison here."
     w.Range("A5") = "Last action": w.Range("B5:H5").Merge: w.Range("B5").WrapText = True: w.Rows(5).RowHeight = 34
     w.Range("A7:B7").Merge: w.Range("A7") = "Workflow": w.Range("C7:H7").Merge: w.Range("C7") = "What the action does": Band w.Range("A7:H7")
@@ -22,10 +22,10 @@ Public Sub InitializeApplication()
         box.Name = CStr(macros(i)): box.OnAction = CStr(macros(i)): box.TextFrame.Characters.Text = actions(i)
         box.TextFrame.Characters.Font.Color = vbWhite: box.TextFrame.Characters.Font.Bold = True
         box.TextFrame.HorizontalAlignment = xlHAlignCenter: box.TextFrame.VerticalAlignment = xlVAlignCenter
-        box.Fill.ForeColor.RGB = IIf(i = 10, RGB(0, 108, 103), RGB(37, 72, 94)): box.Line.Visible = msoFalse
+        box.Fill.ForeColor.RGB = IIf(i = 10, RGB(31, 90, 166), RGB(10, 37, 64)): box.Line.Visible = msoFalse
         w.Cells(rowNo, 3).Resize(1, 6).Merge: w.Cells(rowNo, 3) = descriptions(i)
         w.Cells(rowNo, 3).VerticalAlignment = xlCenter
-        If i Mod 2 = 0 Then w.Cells(rowNo, 3).Resize(1, 6).Interior.Color = RGB(239, 245, 246)
+        If i Mod 2 = 0 Then w.Cells(rowNo, 3).Resize(1, 6).Interior.Color = RGB(238, 242, 247)
     Next
     For Each item In Array("Raw_Data", "Clean_Data", "Financial_Statements"): Headers S(CStr(item)), 1, Schema(): Next
     For Each item In Array("Raw_Data", "Clean_Data", "Financial_Statements")

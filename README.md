@@ -1,9 +1,9 @@
 # FinAutomate | Excel/VBA financial analysis and valuation platform
 
 [![tests](https://github.com/KartikPawar1411/FinAutomate/actions/workflows/tests.yml/badge.svg)](https://github.com/KartikPawar1411/FinAutomate/actions/workflows/tests.yml)
-![platform](https://img.shields.io/badge/Excel_VBA-16_modules_·_1%2C303_lines-217346)
-![ledger](https://img.shields.io/badge/Python_%2B_SQLite-point--in--time_ledger-3776AB)
-![data](https://img.shields.io/badge/demo_data-100%25_synthetic-B7472A)
+![platform](https://img.shields.io/badge/Excel_VBA-16_modules_·_1%2C303_lines-0A2540)
+![ledger](https://img.shields.io/badge/Python_%2B_SQLite-point--in--time_ledger-1F5AA6)
+![data](https://img.shields.io/badge/demo_data-100%25_synthetic-B42318)
 
 **One Excel workbook that takes raw financial extracts to a finished valuation: it imports and validates filings, quarantines bad records, reconciles LTM periods, and builds annual company reports, trading comps, a football field and a five-year DCF, with every number traceable to its source row.**
 
@@ -22,6 +22,7 @@
 | [**Peer comparison**](reports/Peer_Comparison.pdf) | Latest filing for each of the six annual issuers, each in its own period and currency |
 | [**VBA source**](vba_modules/) | All 16 modules as text, checked in CI against the code inside the workbook |
 | [**Valuation guide**](docs/VALUATION_PLATFORM.md) · [**User guide**](docs/USER_GUIDE.md) | Input contracts, review actions, LTM methods and the operator workflow |
+| [**Presentation design**](design/) | A 9-slide web deck, a valuation one-pager and a dashboard concept, read from the saved workbook |
 
 ## The case in numbers
 
@@ -137,9 +138,10 @@ The Excel integration tests and the build need Excel Desktop for Windows:
 python scripts/valuation_data.py           # restage valuation tables from valuation/filings
 .\scripts\assemble_workbook.ps1            # rebuild FinAutomate.xlsm from the template and vba_modules/
 .\scripts\export_readme_images.ps1         # refresh docs/img/ (needs: pip install pymupdf pillow)
+python design/build_design.py              # rebuild the presentation layer (needs: pip install openpyxl)
 ```
 
-The build imports `vba_modules/` through Excel COM and needs VBA project access; see the [developer guide](docs/DEVELOPER_GUIDE.md). The image export works on a read-only copy with macros disabled, so it shows only saved outputs. Native runs used Windows 11, Excel 16.0 build 20527 and Python 3.15.2.
+The build imports `vba_modules/` through Excel COM and needs VBA project access; see the [developer guide](docs/DEVELOPER_GUIDE.md). The image export works on a read-only copy with macros disabled, so it shows only saved outputs. The benchmarks ran on Windows 11, Excel 16.0 build 20527 and Python 3.15.2; the current reports and images were exported with Excel 16.0 build 20625.
 
 ```
 FinAutomate.xlsm           the platform (template: FinAutomate_Template.xlsx)
@@ -151,7 +153,22 @@ sample_data/ templates/    synthetic annual extracts, edge cases, import templat
 valuation/                 synthetic dated filings, market and FX inputs, staged tables
 reports/                   exported PDF reports
 docs/                      guides, formulas, QA checklist, benchmarks, test results, img/
+design/                    presentation layer: web deck, one-pager and dashboard concept
 ```
+
+## Presentation design
+
+`design/` adds a presentation layer in the same navy and blue palette as the workbook and its reports.
+`python design/build_design.py` regenerates all of it from the values saved in `FinAutomate.xlsm` (no VBA runs):
+
+- `design/slides/project/`: a 9-slide web deck (one HTML file per slide plus a shared `deck.css`)
+- `design/canvas/project/`: a valuation one-pager (`Main.dc.html`) and a dashboard concept (`Dashboard.dc.html`)
+
+Like the rest of the repository, every company, filing, price and FX rate in it is synthetic.
+
+| One-pager | Deck |
+|---|---|
+| ![Valuation one-pager](design/preview/one_pager.png) | ![Deck slides](design/preview/deck_slides_1.png) |
 
 ## Financial basis and limitations
 

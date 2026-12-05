@@ -60,7 +60,7 @@ Public Sub BuildRanges(ByVal targetRow As Long, ByVal last As Long)
             Do While .SeriesCollection.Count > 0: .SeriesCollection(1).Delete: Loop
             For i = 1 To 2
                 Set ser = .SeriesCollection.NewSeries: ser.XValues = summary.Cells(1, 10).Resize(points): ser.Values = summary.Cells(1, 10 + i).Resize(points)
-                If i = 1 Then ser.Format.Fill.Visible = msoFalse Else ser.Format.Fill.ForeColor.RGB = RGB(24, 118, 122)
+                If i = 1 Then ser.Format.Fill.Visible = msoFalse Else ser.Format.Fill.ForeColor.RGB = RGB(31, 90, 166)
                 ser.Format.Line.Visible = msoFalse
             Next
             .HasTitle = True: .ChartTitle.Text = "Implied price per diluted share | peer interquartile range"
