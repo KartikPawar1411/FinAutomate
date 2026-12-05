@@ -2,7 +2,7 @@
  "v": 5,
  "createdOnFiles": {
   "v": 1,
-  "at": "2026-12-05T12:27:08Z"
+  "at": "2026-12-05T16:17:57Z"
  },
  "lists": "css",
  "format": {
@@ -14,6 +14,7 @@
  "title": "FinAutomate - Filings to valuation in Excel",
  "order": [
   "cover",
+  "contents",
   "summary",
   "valuation",
   "methods",
@@ -43,9 +44,9 @@
   }
  },
  "faces": {
-  "plex": {
-   "family": "IBM Plex Sans",
-   "href": "https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&display=swap"
+  "arimo": {
+   "family": "Arimo",
+   "href": "https://fonts.googleapis.com/css2?family=Arimo:wght@400;700&display=swap"
   }
  },
  "designSystems": []

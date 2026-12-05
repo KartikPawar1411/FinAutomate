@@ -116,7 +116,7 @@ K.deck(ROOT / "design" / "slides", "FinAutomate - Filings to valuation in Excel"
 kp = [("EV/EBITDA median", usd(val["EV / EBITDA"][1]), f"peer {mx(stats['EV / EBITDA'][3])}"), ("Comps range", f"${lo:.0f}–{hi:.0f}", "P25 to P75, four methods"),
       ("DCF", usd(dcf_ps), f"WACC {pc(wacc, 2)}"), ("Ledger", f"{qc['Accepted']} / {qc['Imported rows']}", f"{qc['Quarantined']} quarantined"),
       ("Ratios reconciled", "340 / 340", "independent check")]
-onepager = {"page_title": "FinAutomate valuation one-pager", "h": 1220, "board": "Valuation one-pager", "eyebrow": "Excel / VBA platform · synthetic ACME case",
+onepager = {"page_title": "FinAutomate valuation one-pager", "h": 870, "board": "Valuation one-pager", "eyebrow": "Excel / VBA platform · synthetic ACME case",
             "title": f"ACME: comps {usd(lo)}–{usd(hi)}, DCF {usd(dcf_ps)}",
             "subline": "Valuation date 31 Mar 2024 · LTM to 31 Dec 2023 · USD millions except per share · synthetic data",
             "rec_title": "Synthetic demo", "rec_lines": [("Data:", "every company, filing, price and FX rate is invented"), ("Use:", "demonstration, not advice")],
@@ -131,7 +131,7 @@ onepager = {"page_title": "FinAutomate valuation one-pager", "h": 1220, "board":
             "boxes": [("Checks", f"CI: VBA lint, 340 ratios, 30 ledger checks · Excel: {vx_pass} of {len(VX)} valuation assertions"),
                       ("Basis", "Peer quartiles bridged EV to equity per diluted share; five-year DCF with growth terminal value")],
             "foot": FOOT}
-dash = {"page_title": "FinAutomate dashboard concept", "h": 1400, "board": "Platform dashboard concept", "brand": "FinAutomate · ACME", "tag": "Synthetic",
+dash = {"page_title": "FinAutomate dashboard concept", "h": 1160, "board": "Platform dashboard concept", "brand": "FinAutomate · ACME", "tag": "Synthetic",
         "toggles": ["Valuation", "Annual review", "Ledger"], "toggle_label": "Workspace",
         "nav": ["Home", "Import", "Quality control", "Record lineage", "LTM", "Peer group", "Trading comps", "DCF", "Summary"],
         "side_note": ("Excel assertions", f"{vx_pass} of {len(VX)} pass", "DCF, comps, sensitivities and file safety"),
